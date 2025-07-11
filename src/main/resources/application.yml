@@ -1,0 +1,46 @@
+server:
+  port: 9000
+spring:
+  application:
+    name: cards
+  datasource:
+    url: jdbc:mysql://localhost:3306/CardsMicroserviceDB?createDatabaseIfNotExist=true
+    #To use mysql from local machine
+    #url: jdbc:mysql://host.docker.internal:3306/AccountsMicroserviceDB?createDatabaseIfNotExist=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  config:
+    import:
+      - "application_qa.yml"
+      - "application_prod.yml"
+  profiles:
+    active:
+      - "prod"
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: debug
+        type:
+          descriptor:
+            sql:
+              BasicBinder: trace
+build:
+  version: 3.0
+cards:
+  message: "Welcome to EazyBank cards related to local APIs"
+  contactDetails:
+    name: "John Doe - Developer"
+    email: "john@eazybank.com"
+  onCallSupport:
+    - (555) 555-1234
+    - (555) 523-1345

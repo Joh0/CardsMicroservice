@@ -39,6 +39,7 @@ public class CardServiceImpl implements ICardService {
         newCard.setTotalLimit(CardConstants.NEW_CARD_LIMIT);
         newCard.setAmountUsed(0);
         newCard.setAvailableAmount(CardConstants.NEW_CARD_LIMIT);
+        return newCard;
     }
 
     @Override
